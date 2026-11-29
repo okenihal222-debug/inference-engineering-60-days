@@ -1,0 +1,9 @@
+# Floating Points
+The computer only unnderstands 0 and 1 but there are numbers like 10.5 which can not be stored easily so we use floating point concept.
+
+1. FP 16
+In this we have 16 column of  bit (1 sign (+ = 0, - = 1), 5 exponent, 10 fraction)
+When we get an number we make the number into x.xxx form so for the above ex 10.5 we do 1.0101 x 2 ^3
+In normal exponent can be from -14 to +15 but the 5 bit don't have number which tells about -14 so we add 15 in it so we get the number form 1 to 30 
+so for 3 we add 3+15= 18 but in the bit the 5 boxs are divided in 16 8 4 2 1 so for 18 we divide 18= 16+2 which makes it 10010
+In the fraction we store the sam value we get i.e 0101 and this is how system gets the answer.
