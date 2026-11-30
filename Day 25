@@ -7,3 +7,18 @@ When we get an number we make the number into x.xxx form so for the above ex 10.
 In normal exponent can be from -14 to +15 but the 5 bit don't have number which tells about -14 so we add 15 in it so we get the number form 1 to 30 
 so for 3 we add 3+15= 18 but in the bit the 5 boxs are divided in 16 8 4 2 1 so for 18 we divide 18= 16+2 which makes it 10010
 In the fraction we store the sam value we get i.e 0101 and this is how system gets the answer.
+
+FP16 is not used in LLM as it has min value as 0.00000006 to 65,504 so if we take number bigger or smaller then that then the system won't be able to answer them.
+But if we multiply the vale with a number then it will get in the range. But we need more simpler way so we came accross BF16.
+
+2.FP 32
+It is the bigger one of fp16 where it has 1 sign 8 exponent and 14 fraction.
+Rest it similar to FP 16.
+If we store the LLM data in it then it requries 4 bytes for each flot to store i.e about 280GB.     
+
+3. BF16 (Brain Floating Point) devloped by google
+It is just like FP 32 but it has half fraction numbers i.e 7 fractions.
+It can store the value 0.00000001 in it as well as 99,840 as max number and if there is 1.001 then it gets converted into 1. 
+BF 16 is not accurate but it is 'Wider'.
+it gives tound value but still didn't solve the error so we use mixed precision i.e forrach job gets suitable format.
+This is used in LLM cause it can store big values in its range just like FP32 but in half the size of it.
