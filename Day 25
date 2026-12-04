@@ -22,3 +22,17 @@ It can store the value 0.00000001 in it as well as 99,840 as max number and if t
 BF 16 is not accurate but it is 'Wider'.
 it gives tound value but still didn't solve the error so we use mixed precision i.e forrach job gets suitable format.
 This is used in LLM cause it can store big values in its range just like FP32 but in half the size of it.
+
+4. INT 8
+In  INT 8 all the parameter are braken down into 8 bit Signed Integer 
+The process maps floating-point values onto 256 discrete integer levels (typically ranging from -128 to 127) and it makes the storage 4x smaller.
+It has error of 1% while compressing the parameter.
+
+5.INT 4 
+INT4 quantization compresses model weights to 4-bit signed integers (16 discrete levels, typically −8 to +7) reducing memory to roughly ¼ of FP16 (0.5 bytes per weight vs. 2). 
+A 70B model drops from ~140 GB to ~35 GB. ⁠
+Because only 16 levels are available, INT4 is much more sensitive to outliers and scaling choices. 
+This is addressed by group-wise quantization — dividing each weight row into groups of 32–128 elements each with its own scale factor. 
+It losses 5% accuracy in compression so it is not and good choice.
+
+
