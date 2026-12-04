@@ -1,3 +1,24 @@
 # Quantisation 
 
-It is the process of mapping the vslues from a high-precision continous space to a low precision discrete state 
+It is the process of mapping the vslues from a high-precision continous space to a low precision discrete state.
+We cannot runn 70B parmeter in single GPU so we need to compress it so it can be fitted in a smaller storage and easy for gpu to run it so we use method called as Quantisation.
+
+1. GPTQ
+GPTQ is a post-training quantization (PTQ) method for 4-bit quantization that focuses primarily on GPU inference and performance.
+
+The idea behind the method is that it will try to compress all weights to a 4-bit quantization by minimizing the mean squared error to that weight. 
+During inference it will dynamically dequantize its weights to float16 for improved performance whilst keeping memory low.
+
+2.GGUF
+There is always new models coming and models with 70B parameter might be small and there will be models with 100B parameter so we should hae CPU which can do this small tasks.
+Although GPTQ does compression well, its focus on GPU can be a disadvantage if you do not have the hardware to run it.
+GGUF is a quantization method that allows users to use the CPU to run an LLM but also offload some of its layers to the GPU for a speed up. 
+Although using the CPU is generally slower than using a GPU for inference, it is an incredible format for those running models on CPU or Apple devices.
+Especially since we are seeing smaller and more capable models appearing, like Mistral 7B, the GGUF format might just be here to stay!
+
+3.AWQ
+This quantization method similar to GPTQ. 
+There are several differences between AWQ and GPTQ as methods but the most important one is that AWQ assumes that not all weights are equally important for an LLM's performance.
+So there is a small fraction of weights that will be skipped during quantization which helps with the quantization loss.
+As a result their paper mentions a significant speed-up compared to GPTQ whilst keeping similar and sometimes even better performance.
+
