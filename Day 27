@@ -1,0 +1,22 @@
+# Bottleneck in GPU
+There is 3 things in the gpu which makes it faster and checks whether it is good for trainig AI or runing it.
+
+. Compute  How fast it can calculate the  data
+. Bandwidth   How fast it can transmit the data
+. Memory    How much it can hold
+
+# FLOPs (Floating Point Operations Per second)
+
+# Arithmatic Intensity
+
+FLOPs % bytes = Arithmatic Intenstiy
+
+Low memory bond 
+High compute bond
+
+# Roofline model
+
+It is the graph which help use to know which gpu takes ore time in Computation or in Communtation 
+
+https://www.youtube.com/shorts/SVxre_jwFII this is the link which shows the graph of the Roofline Model 
+ If the arithmatic Intensity is low then we won't be able to achieve peak speed of hardware.
