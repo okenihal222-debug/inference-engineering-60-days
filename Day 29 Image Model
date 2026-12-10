@@ -1,0 +1,28 @@
+# Immage and Video Model 
+The AI knows how to read and understand the pdf and answer it but if the pdf has image in it which can play an important role in the solution, so we need the LLM to undersatnd the images as well as the video.
+
+# Diffusion Model
+
+It means to make the change of an object from its orignal state
+Example the red ink inside the clean water, which makes the water change its state and properties.
+
+# Unconditional Diffusion (Done without infulence of outside factor)
+
+1.Forward Diffusion 
+In it we add some noise (Gaussian) in the image in different time schelude.
+i.e If there is an image which has a boy in it then in forward diffusion we will add noise (like some particles) in it so the image gets blurred.
+
+2.Reverse Diffusion 
+This is totaly opposite of forward diffusion as in this we remove noise from the image to get the actual and clear image.
+Here the model has to minimise the Mean Square Error(MSE) between the predicted noise to the actual noise add in the forward diffusion
+
+# Conditional Diffusion / Guidence Diffusion 
+
+This condition is guided by the Text Prompts 
+So first we have to represent the text with the embedding. Like theword is King is more closer to Men rather then women.
+So such embeding texts are paired with there described images inorder to form corpus of images and text prompt which help to train the model.
+
+# Image Generation Architecture
+To get an clear image we don't remove samll noise one by one cause it will be very slow and time consuming.
+So intead of doing this we take the image and prdict that how many max noise could be present inside the image and then subtract it from the provided image.
+So repeating this step in the loop help us to find the accurate image easily and quickly.
