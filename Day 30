@@ -1,0 +1,3 @@
+# Serving architecture
+The LLM has limited amount of gpus to operate but it has a wast amount of users which are using it at a same moment so to operate them and have less latency time we have differen architecture.
+
