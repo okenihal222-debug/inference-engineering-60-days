@@ -1,3 +1,34 @@
 # Serving architecture
 The LLM has limited amount of gpus to operate but it has a wast amount of users which are using it at a same moment so to operate them and have less latency time we have differen architecture.
 
+1. Edge
+Whenever we send anything to LLM then it first goes through the CDN + WAF(Web Application Five all) 
+The CDN serves the statict files such as Javascript whereas WAF serves the malesious traffic so they can stop the specious users and bot.
+
+2. Load Balancer 
+Its distributes incoming request among all the datacentre so there is no traffic.
+
+3. Auth + rate limiting +safety
+In this every user has been provided a set of tokens so no one can exceed the limit.
+
+4. Data Layer
+The system has to store the data in there dataset so they tore it in shreded manner i.e in multiple pages.
+
+5. GPU Inference
+
+a. Model Parallelism 
+The model is too big to fit in a single GPU so it is distributed in multiple gpus.
+
+b. Pipeline parallelism 
+In this the gpu does first set of task and then moves to the next set of task.
+Just likee assembly line.
+
+c. Continous Baching 
+There is multiple request recive in a single time o treating them one by one will be too time consuming as well as the gpu can't give its fullest.
+So we creat batches and send it t gpu.
+But responses have different lengths as the shortest length leaves early so the rest of them get ideal.
+
+So this is solved by Continous Batching 
+Whenever a Finish request leaves the batch at that time the new request joins it.
+Hence the GPU stays busy all the time and we can get 100% out of it.
+
