@@ -1,0 +1,25 @@
+Serving architecture diagram
+
+                                                                         
+Client
+  |
+  v
+API Server
+  |
+  v
+Request Queue
+  |
+  v
+Scheduler
+  |
+  v
+GPU Workers
+  |
+  v
+Model
+  |
+  v
+Response
+  |
+  v
+Client
