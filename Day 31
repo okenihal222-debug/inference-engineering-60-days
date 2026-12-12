@@ -1,0 +1,19 @@
+When we store the data we store it in KV Cache and it requires storeage to store it so instead of giving a big chunk of storage we use Paged Attention 
+
+# Paged Attention
+
+Its has Virtual Memory System
+Divide KV Cache into pages
+Share Pages Across Request 
+So Near zero memory waste, 2-4x more throughput, same gpu serve 4x more users, Enables continous batching.
+
+# KV preference sharing 
+In this when there is a request which has similar term then instead of storing them in different blocks, we should store in the single block.
+
+# Continous Batching
+
+Traditionally we used to use static batching in which 4 blocks were given to gpu and until all the 4 won't complete no new block will be added, which wasted multiple cycle and time.
+
+In Continous Bayching whenever any block get completed then new block is replaced with it.
+
+
