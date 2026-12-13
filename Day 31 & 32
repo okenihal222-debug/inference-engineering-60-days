@@ -10,10 +10,12 @@ So Near zero memory waste, 2-4x more throughput, same gpu serve 4x more users, E
 # KV preference sharing 
 In this when there is a request which has similar term then instead of storing them in different blocks, we should store in the single block.
 
+# Static Batching
+
+Traditionally we used to use static batching in which 4 blocks were given to gpu and until all the 4 won't complete no new block will be added.
+Which wasted resourses and you can not start new request until all of them are not free.
+
 # Continous Batching
-
-Traditionally we used to use static batching in which 4 blocks were given to gpu and until all the 4 won't complete no new block will be added, which wasted multiple cycle and time.
-
 In Continous Bayching whenever any block get completed then new block is replaced with it.
-
+Because of using continous batching there is 23x throughput 
 
