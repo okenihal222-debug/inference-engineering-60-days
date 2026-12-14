@@ -1,0 +1,4 @@
+Today I have created an local Hoast LLM which is of chatgpt quwen model as my ram storage is of 16GB so I can run only the LLMs which has 7B parameters in it.
+
+llama-cli -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M
+Whenever I type this in my tarminal then it will open llamacpp and i can have the chat with it and it willl give me the answer and also give me the TTFT of the answer.
