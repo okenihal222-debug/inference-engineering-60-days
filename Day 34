@@ -1,0 +1,9 @@
+# vLLM 
+It works on the principle of Page attention where the KV cache is kept in continous batching which uses less memory, keeps the gpu busy and schelude the request.
+It is good in mature serving ecosystem, broad model support, efficent batching.
+
+# SGLang 
+It works on the principle of Radix Attention which reuses computed prefixes which is useful for repeated prompts from the different users and multi-terned chat.
+It is good in fast executation and prefix reuse.
+
+But the results changes with Model,GPU, Request Length, Concurrency, Config where no engins wins every benchmarks.
