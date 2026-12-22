@@ -1,0 +1,11 @@
+Day 36 – Docker Fundamentals
+
+Docker is a platform used to package applications and their dependencies into containers. 
+Containers help ensure that an application runs consistently across different environments.
+
+
+
+Docker Image: A packaged template containing application code and dependencies.
+Docker Container: A running instance of a Docker image.
+Dockerfile: A file containing instructions to build a Docker image.  
+Docker Volume: Used to persist data outside the container.
