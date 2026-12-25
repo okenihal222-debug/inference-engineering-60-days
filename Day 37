@@ -1,9 +1,10 @@
 Day 37 – Networking and Security
 
-Networking allows applications and services to communicate with each other. Security ensures that only authorized users can access an inference API.
+Networking allows applications and services to communicate with each other whereas Security ensures that only authorized users can access it.
 
-Ports: Allow communication with services running inside containers.
-HTTP/HTTPS: Protocols used for API communication.
-TLS: Encrypts communication between clients and servers.
-API Authentication: Verifies whether a user is authorized to access an API.
-Rate Limiting: Restricts the number of requests a user can make within a given time.
+IP Address it created with the mixture of network address and host address.
+Ports allow communication with services running inside containers.
+HTTP/HTTPS are the Protocols used for API communication.
+TLS Encrypts communication between clients and servers.
+API Authentication hepls Verifies whether a user is authorized to access an API.
+Rate Limiting helps Restricts the number of requests a user can make within a given time.
